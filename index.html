@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="momoko の社内向けポートフォリオ。AI活用・業務効率化のサポートをしています。">
+  <title>momoko | 社内向けポートフォリオ</title>
+  <style>
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --accent: #ff69b4;
+      --accent-light: #fff0f7;
+      --text: #2d2d2d;
+      --text-light: #777;
+      --border: #ebebeb;
+      --bg: #fafafa;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Hiragino Sans', sans-serif;
+      color: var(--text);
+      background: #fff;
+      line-height: 1.8;
+    }
+
+    /* ========== NAVIGATION ========== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      color: var(--text-light);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent);
+    }
+
+    /* ========== LAYOUT ========== */
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    #profile  { background: #f8f8f8; }
+    #services { background: #fff; }
+    #examples { background: #f8f8f8; }
+    #ideas    { background: #fff; }
+    #contact  { background: #f8f8f8; }
+
+    .section-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin-bottom: 48px;
+      color: var(--text);
+    }
+
+    /* ========== FADE-IN ANIMATION ========== */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========== HERO ========== */
+    #hero {
+      padding-top: 120px;
+      padding-bottom: 112px;
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 6px 18px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero-name {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 18px;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-catch {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 24px;
+    }
+
+    .hero-intro {
+      font-size: 0.97rem;
+      color: var(--text-light);
+      max-width: 500px;
+      margin: 0 auto;
+      line-height: 2;
+    }
+
+    /* ========== PROFILE ========== */
+    .profile-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .profile-card {
+      background: var(--bg);
+      border-radius: 16px;
+      padding: 28px;
+    }
+
+    .profile-card-title {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .profile-card ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .profile-card li {
+      font-size: 0.92rem;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .profile-card li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.7;
+    }
+
+    /* ========== SERVICES ========== */
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .service-card {
+      border: 1.5px solid var(--border);
+      border-radius: 18px;
+      padding: 32px 28px;
+      transition: border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .service-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 6px 24px rgba(255, 105, 180, 0.1);
+    }
+
+    .service-icon {
+      font-size: 2rem;
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .service-title {
+      font-size: 0.97rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .service-desc {
+      font-size: 0.875rem;
+      color: var(--text-light);
+      line-height: 1.8;
+    }
+
+    .service-desc a {
+  color: var(--text-light);
+  text-decoration: none;
+}
+
+    /* ========== EXAMPLES ========== */
+    .examples-list {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .example-item {
+      display: flex;
+      gap: 24px;
+      align-items: flex-start;
+    }
+
+    .example-number {
+      flex-shrink: 0;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .example-content h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .example-content p {
+      font-size: 0.9rem;
+      color: var(--text-light);
+      line-height: 1.85;
+    }
+
+    /* ========== IDEAS ========== */
+    .ideas-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .idea-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      background: var(--accent-light);
+      border-radius: 12px;
+      padding: 16px 22px;
+      font-size: 0.95rem;
+    }
+
+    .idea-dot {
+      flex-shrink: 0;
+      margin-top: 8px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    /* ========== CONTACT ========== */
+    #contact {
+      text-align: center;
+    }
+
+    .contact-message {
+      font-size: 0.97rem;
+      color: var(--text-light);
+      max-width: 480px;
+      margin: 0 auto 40px;
+      line-height: 2;
+    }
+
+    .contact-cards {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .contact-card {
+      background: var(--bg);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 36px;
+      font-size: 0.92rem;
+      min-width: 240px;
+    }
+
+    .contact-card strong {
+      color: var(--accent);
+      display: block;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      margin-bottom: 6px;
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      border-top: 1px solid var(--border);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 0.78rem;
+      color: #bbb;
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 600px) {
+      .hero-name { font-size: 2.2rem; }
+      .section-title { font-size: 1.4rem; }
+      .profile-grid { grid-template-columns: 1fr; }
+      .services-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      #hero { padding-top: 120px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <span class="nav-logo">momoko</span>
+      <ul class="nav-links">
+        <li><a href="#profile">プロフィール</a></li>
+        <li><a href="#services">できること</a></li>
+        <li><a href="#examples">取り組み例</a></li>
+        <li><a href="#ideas">今後の展望</a></li>
+        <li><a href="#contact">相談する</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section id="hero">
+    <div class="container">
+      <div class="fade-in">
+        <span class="hero-badge">社内向けポートフォリオサイト</span>
+      </div>
+      <div class="fade-in" style="transition-delay: 0.1s">
+        <h1 class="hero-name">momoko</h1>
+      </div>
+      <div class="fade-in" style="transition-delay: 0.2s">
+        <p class="hero-catch">AIで、業務をもっとスムーズに。</p>
+      </div>
+      <div class="fade-in" style="transition-delay: 0.3s">
+        <p class="hero-intro">EC運営の経験を活かし、AIで業務効率化に取り組んでいます。「自動化できないかな？」という相談、気軽にどうぞ。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile -->
+  <section id="profile">
+    <div class="container">
+      <p class="section-label fade-in">Profile</p>
+      <h2 class="section-title fade-in">プロフィール</h2>
+      <div class="profile-grid">
+        <div class="profile-card fade-in">
+          <p class="profile-card-title">現在の担当業務</p>
+          <ul>
+            <li>検品・在庫管理</li>
+            <li>商品出品・ECモール運営</li>
+            <li>発送処理・梱包</li>
+            <li>お問い合わせ対応</li>
+            <li>マネジメント補助</li>
+          </ul>
+        </div>
+        <div class="profile-card fade-in" style="transition-delay: 0.1s">
+          <p class="profile-card-title">ECモール運営経験</p>
+          <ul>
+            <li>楽天市場</li>
+            <li>Amazon</li>
+            <li>Kaago（価格ドットコム）</li>
+            <li>メルカリShops</li>
+            <li>Qoo10</li>
+            <li>ヤフオク</li>
+          </ul>
+        </div>
+        <div class="profile-card fade-in" style="transition-delay: 0.2s">
+          <p class="profile-card-title">学んでいること</p>
+          <ul>
+            <li>AIツールの活用方法</li>
+            <li>業務自動化・効率化</li>
+            <li>Webサイト制作</li>
+            <li>プログラミング基礎</li>
+          </ul>
+        </div>
+        <div class="profile-card fade-in" style="transition-delay: 0.3s">
+          <p class="profile-card-title">目指していること</p>
+          <ul>
+            <li>「AI × EC運営」の業務改善</li>
+            <li>社内のAI活用推進</li>
+            <li>頼られる効率化サポート役</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <div class="container">
+      <p class="section-label fade-in">Services</p>
+      <h2 class="section-title fade-in">できること・サポート内容</h2>
+      <div class="services-grid">
+        <div class="service-card fade-in">
+          <span class="service-icon">🛍️</span>
+          <h3 class="service-title">商品登録・ページ作成の効率化</h3>
+          <p class="service-desc">商品説明文やタイトルのたたき台をAIで作成。登録作業の時間短縮をサポートします。</p>
+        </div>
+        <div class="service-card fade-in" style="transition-delay: 0.1s">
+          <span class="service-icon">✉️</span>
+          <h3 class="service-title">お問い合わせ・社内文書のテンプレ作成</h3>
+          <p class="service-desc">よくある問い合わせや社内連絡文のテンプレをAIで作成。チャットボットでの自動対応も可能です。対応のブレを減らし、文章作成の負担を軽くします。</p>
+        </div>
+        <div class="service-card fade-in" style="transition-delay: 0.2s">
+          <span class="service-icon">📋</span>
+          <h3 class="service-title">処理手順の整理・見える化</h3>
+          <p class="service-desc">返金対応やキャンセルなどの処理フローを手順として整理。誰でもスムーズに作業できるように見える化します。</p>
+        </div>
+        <div class="service-card fade-in" style="transition-delay: 0.3s">
+          <span class="service-icon">💬</span>
+          <h3 class="service-title">社内向けAI活用ミニ相談</h3>
+          <p class="service-desc">「この作業、AIで楽にできない？」ライトな相談大歓迎。AIツールやプロンプトの使い方を一緒に考えます。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Examples -->
+  <section id="examples">
+    <div class="container">
+      <p class="section-label fade-in">Examples</p>
+      <h2 class="section-title fade-in">具体的な取り組み例</h2>
+      <div class="examples-list">
+        <div class="example-item fade-in">
+          <div class="example-number">1</div>
+          <div class="example-content">
+            <h3>商品登録の効率化</h3>
+            <p>商品名・状態・特徴をもとに、AIで説明文のたたき台を生成。手作業で時間がかかっていた作業を大幅に短縮し、複数モールへの出品もしやすくなりました。</p>
+          </div>
+        </div>
+        <div class="example-item fade-in" style="transition-delay: 0.1s">
+          <div class="example-number">2</div>
+          <div class="example-content">
+            <h3>お問い合わせテンプレートの作成</h3>
+            <p>「商品の状態について」「返品・返金について」など、よくある問い合わせへの返信テンプレをAIで作成。担当者が変わっても一貫した対応ができるよう整備しました。</p>
+          </div>
+        </div>
+        <div class="example-item fade-in" style="transition-delay: 0.2s">
+          <div class="example-number">3</div>
+          <div class="example-content">
+            <h3>処理手順の見える化</h3>
+            <p>返金・注文キャンセルなど「自分が迷ったポイント」を中心に、処理フローをステップ形式でまとめました。新しいスタッフでもスムーズに作業できる状態を目指しています。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Ideas -->
+  <section id="ideas">
+    <div class="container">
+      <p class="section-label fade-in">Future Ideas</p>
+      <h2 class="section-title fade-in">AI活用のアイデア・今後やりたいこと</h2>
+      <div class="ideas-list">
+        <div class="idea-item fade-in">
+          <div class="idea-dot"></div>
+          <span>お問い合わせ対応の半自動化（定型文の自動提案）</span>
+        </div>
+        <div class="idea-item fade-in" style="transition-delay: 0.05s">
+          <div class="idea-dot"></div>
+          <span>商品タイトル・説明文のAI自動生成の仕組み化</span>
+        </div>
+        <div class="idea-item fade-in" style="transition-delay: 0.1s">
+          <div class="idea-dot"></div>
+          <span>型番検索Webサイトの開発（機器の買取査定補助）</span>
+        </div>
+        <div class="idea-item fade-in" style="transition-delay: 0.15s">
+          <div class="idea-dot"></div>
+          <span>在庫データの分析・売れ筋の可視化</span>
+        </div>
+        <div class="idea-item fade-in" style="transition-delay: 0.2s">
+          <div class="idea-dot"></div>
+          <span>社内マニュアルのAI検索・Q&amp;A化</span>
+        </div>
+        <div class="idea-item fade-in" style="transition-delay: 0.25s">
+          <div class="idea-dot"></div>
+          <span>買取集客に向けた情報発信コンテンツの作成支援</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <p class="section-label fade-in">Contact</p>
+      <h2 class="section-title fade-in">気軽に相談してください</h2>
+      <p class="contact-message fade-in">「AIってどう使うの？」小さな疑問でも大歓迎です。<br>社内チャットやメールでお気軽にどうぞ。</p>
+      <div class="contact-cards fade-in">
+        <div class="contact-card">
+          <strong>社内チャット</strong>
+          DMでいつでもどうぞ
+        </div>
+        <div class="contact-card">
+          <strong>メール</strong>
+          eimoto.rebro@
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 momoko. 社内向けポートフォリオ</p>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
